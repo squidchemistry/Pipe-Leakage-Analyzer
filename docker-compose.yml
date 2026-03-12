@@ -1,6 +1,8 @@
 services:
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: leak-analyzer-backend
     ports:
       - "8000:8000"
@@ -16,7 +18,9 @@ services:
       retries: 3
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
     container_name: leak-analyzer-frontend
     ports:
       - "80:80"
